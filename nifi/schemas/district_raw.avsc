@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "district_raw",
+  "doc": "Rows in the run window with database column names, still as text.",
+  "fields": [
+    {"name": "run_id", "type": "string"},
+    {"name": "recorded_date", "type": ["null", "string"]},
+    {"name": "state", "type": ["null", "string"]},
+    {"name": "district", "type": ["null", "string"]},
+    {"name": "confirmed", "type": ["null", "string"]},
+    {"name": "recovered", "type": ["null", "string"]},
+    {"name": "deceased", "type": ["null", "string"]},
+    {"name": "other", "type": ["null", "string"]},
+    {"name": "tested", "type": ["null", "string"]}
+  ]
+}

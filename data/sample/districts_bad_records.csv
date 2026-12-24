@@ -1,0 +1,11 @@
+Date,State,District,Confirmed,Recovered,Deceased,Other,Tested
+2021-10-31,Testland,Good One,100,90,5,0,1000
+2021-10-31,Testland,Good Blank Tested,50,40,1,0,
+2021-10-31,Testland,Negative Count,10,-3,0,0,
+2021-10-31,Testland,Text Count,abc,3,0,0,
+2021-10-31,Testland,Missing Count,,3,0,0,
+2021-10-31,Testland,,10,3,0,0,
+2021-10-31,Testland,Good One,101,90,5,0,1000
+31/10/2021,Testland,Wrong Date Format,10,3,0,0,
+,Testland,Missing Date,10,3,0,0,
+2021-10-30,Testland,Other Day,10,3,0,0,

@@ -1,0 +1,2 @@
+# Files are mounted into Linux containers, so keep LF on Windows too.
+* text=auto eol=lf

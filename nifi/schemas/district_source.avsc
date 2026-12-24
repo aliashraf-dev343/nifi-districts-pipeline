@@ -1,0 +1,15 @@
+{
+  "type": "record",
+  "name": "district_source",
+  "doc": "CSV exactly as published. Everything is text so that bad values survive to be reported.",
+  "fields": [
+    {"name": "Date", "type": ["null", "string"]},
+    {"name": "State", "type": ["null", "string"]},
+    {"name": "District", "type": ["null", "string"]},
+    {"name": "Confirmed", "type": ["null", "string"]},
+    {"name": "Recovered", "type": ["null", "string"]},
+    {"name": "Deceased", "type": ["null", "string"]},
+    {"name": "Other", "type": ["null", "string"]},
+    {"name": "Tested", "type": ["null", "string"]}
+  ]
+}

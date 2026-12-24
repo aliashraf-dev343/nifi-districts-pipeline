@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "district",
+  "doc": "Contract enforced by ValidateRecord. Only tested may be empty.",
+  "fields": [
+    {"name": "run_id", "type": "string"},
+    {"name": "recorded_date", "type": {"type": "int", "logicalType": "date"}},
+    {"name": "state", "type": "string"},
+    {"name": "district", "type": "string"},
+    {"name": "confirmed", "type": "int"},
+    {"name": "recovered", "type": "int"},
+    {"name": "deceased", "type": "int"},
+    {"name": "other", "type": "int"},
+    {"name": "tested", "type": ["null", "int"]}
+  ]
+}

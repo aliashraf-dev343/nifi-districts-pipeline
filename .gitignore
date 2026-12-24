@@ -1,0 +1,16 @@
+# Secrets
+.env
+*.pem
+*.p12
+*.key
+
+# Original write-up: contains third-party text, images and author metadata
+*.docx
+
+__pycache__/
+*.pyc
+.venv/
+*.log
+
+# Dead letters copied out for inspection
+dead-letter/

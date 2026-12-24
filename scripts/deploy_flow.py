@@ -5,7 +5,10 @@ unless --replace is given.
 """
 
 import argparse
+import http.client
 import time
+import urllib.error
+import urllib.request
 
 from nifi_client import DEFAULT_URL, ROOT, NiFi, load_settings, require
 
@@ -44,6 +47,22 @@ def remove(nifi, group):
                      f"/parameter-contexts/{context['id']}?version={version}&clientId={nifi.client_id}")
 
 
+def wait_for_trigger(port, wait_seconds=60):
+    """Wait until the manual trigger answers. NiFi reports it as running before its port is open."""
+    deadline = time.monotonic() + wait_seconds
+    while True:
+        try:
+            # A GET outside /runs never starts a run. The listener answers it with a 404.
+            urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=5).close()
+            return
+        except urllib.error.HTTPError:
+            return
+        except (OSError, http.client.HTTPException) as error:
+            if time.monotonic() > deadline:
+                raise SystemExit(f"Trigger port {port} did not answer in {wait_seconds}s: {error}") from None
+            time.sleep(0.5)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replace", action="store_true", help="delete the deployed flow and import it again")
@@ -78,6 +97,7 @@ def main():
     if invalid:
         raise SystemExit(f"Invalid processors: {invalid}")
     nifi.set_running(group_id, "RUNNING")
+    wait_for_trigger(settings.get("TRIGGER_PORT") or "8081")
     print("Flow is running.")
 
 

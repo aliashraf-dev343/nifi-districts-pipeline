@@ -4,6 +4,8 @@ import csv
 import datetime
 import json
 import re
+import socket
+import threading
 from pathlib import Path
 
 import build_flow
@@ -120,3 +122,30 @@ def test_sample_is_clean():
 
 def test_bad_records_are_all_invented():
     assert {r["State"] for r in read_csv("districts_bad_records.csv")} == {"Testland"}
+
+
+def test_deploy_waits_until_the_trigger_answers():
+    with socket.create_server(("127.0.0.1", 0)) as server:
+        server.settimeout(10)
+        answered = []
+
+        def serve():
+            server.accept()[0].close()  # Dropped, as when the port is open but NiFi is not ready.
+            connection, _ = server.accept()
+            with connection:
+                connection.recv(4096)
+                answered.append(True)
+                connection.sendall(b"HTTP/1.1 404 Missing\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
+
+        thread = threading.Thread(target=serve, daemon=True)
+        thread.start()
+        deploy_flow.wait_for_trigger(server.getsockname()[1], wait_seconds=10)
+        thread.join(timeout=10)
+    assert answered == [True]
+
+
+def test_deploy_fails_if_the_trigger_never_answers():
+    with socket.create_server(("127.0.0.1", 0)) as server:
+        port = server.getsockname()[1]
+    with pytest.raises(SystemExit, match="did not answer"):
+        deploy_flow.wait_for_trigger(port, wait_seconds=0)

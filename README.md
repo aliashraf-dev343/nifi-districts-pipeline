@@ -146,7 +146,9 @@ The flow and all tests were run on Windows against NiFi 2.13.0 and PostgreSQL 17
 installed without Docker. A full backfill loaded 358,607 of 358,633 rows and rejected 26 that
 contain negative counts, which matched a separate count of the source file.
 
-The Docker Compose setup and the GitHub Actions workflow have not been run yet.
+GitHub Actions runs the same tests on Linux. It builds the Docker Compose stack from scratch,
+deploys the flow and runs the end-to-end test against it with the bundled sample. The full
+backfill has not been run in Docker.
 
 ## Design decisions
 

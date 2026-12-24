@@ -1,5 +1,7 @@
 # Districts pipeline: Apache NiFi and PostgreSQL
 
+[![CI](https://github.com/aliashraf-dev343/nifi-districts-pipeline/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/aliashraf-dev343/nifi-districts-pipeline/actions/workflows/ci.yml)
+
 By Ali Ashraf
 
 This pipeline loads India's district-level COVID-19 history into PostgreSQL. It checks
